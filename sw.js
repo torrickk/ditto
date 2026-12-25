@@ -1,5 +1,5 @@
-const VERSION = '1982b1d59aaa';
-const FILES = ["apple-touch-icon.png","assets/basics-Dl5SvOD-.js","assets/exercises-DR-BL0F3.js","assets/index-C9oZLvtr.js","assets/index-DKqi5kfc.css","assets/node.browser-CdArzw1f.js","assets/node.browser-D9u-aQi_.js","assets/node.browser-xeDuzJSh.js","assets/routines-tyC_iFR-.js","assets/sdk-D7dKgkpW.js","favicon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","./","manifest.webmanifest","theme.js"];
+const VERSION = '8e171ca293bf';
+const FILES = ["apple-touch-icon.png","assets/basics-Dl5SvOD-.js","assets/exercises-DR-BL0F3.js","assets/index-BMr6zMj9.js","assets/index-DKqi5kfc.css","assets/node.browser-BrDa0DP_.js","assets/node.browser-PfxuheDD.js","assets/node.browser-xeDuzJSh.js","assets/routines-tyC_iFR-.js","assets/sdk-B_TedmwA.js","favicon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","./","manifest.webmanifest","theme.js"];
 // The build puts VERSION and FILES above this line. See tools/pwa.ts.
 const PREFIX = 'ditto-';
 const CACHE = PREFIX + VERSION;
