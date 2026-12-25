@@ -1,5 +1,5 @@
-const VERSION = '58a44a052579';
-const FILES = ["apple-touch-icon.png","assets/basics-Dl5SvOD-.js","assets/exercises-DR-BL0F3.js","assets/index-BVSZEcFb.css","assets/index-C46Ybjza.js","assets/node.browser-ZOTipC2s.js","assets/node.browser-eEsxGXek.js","assets/node.browser-xeDuzJSh.js","assets/routines-tyC_iFR-.js","assets/sdk-DbaAEGYi.js","favicon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","./","manifest.webmanifest"];
+const VERSION = '1982b1d59aaa';
+const FILES = ["apple-touch-icon.png","assets/basics-Dl5SvOD-.js","assets/exercises-DR-BL0F3.js","assets/index-C9oZLvtr.js","assets/index-DKqi5kfc.css","assets/node.browser-CdArzw1f.js","assets/node.browser-D9u-aQi_.js","assets/node.browser-xeDuzJSh.js","assets/routines-tyC_iFR-.js","assets/sdk-D7dKgkpW.js","favicon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","./","manifest.webmanifest","theme.js"];
 // The build puts VERSION and FILES above this line. See tools/pwa.ts.
 const PREFIX = 'ditto-';
 const CACHE = PREFIX + VERSION;
@@ -41,5 +41,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.open(CACHE).then((c) => c.match(home)).then((r) => r ?? fetch(request)));
     return;
   }
-  e.respondWith(caches.match(request, { ignoreSearch: true }).then((r) => r ?? fetch(request)));
+  // This version's own files first: theme.js and the icons have the same name in every version. Then those of the one before, for a page still open.
+  const own = caches.open(CACHE).then((c) => c.match(request, { ignoreSearch: true }));
+  e.respondWith(own.then((r) => r ?? caches.match(request, { ignoreSearch: true })).then((r) => r ?? fetch(request)));
 });
